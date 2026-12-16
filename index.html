@@ -24,22 +24,36 @@
       <a-entity id="pravy-paprsek" paprsek-ruky="ruka: right"></a-entity>
     </a-entity>
 
-    <!-- ===== SCÉNA: sem patří objekty aplikace (ukázku nahraďte) ===== -->
-    <a-sky color="#a9d8ff"></a-sky>
-    <a-plane rotation="-90 0 0" width="20" height="20" color="#7bb661"></a-plane>
+    <!-- ===== SCÉNA: Třídění kuliček ===== -->
+    <a-sky color="#cfe8ff"></a-sky>
+    <a-plane rotation="-90 0 0" width="20" height="20" color="#9ccc8a"></a-plane>
 
-    <!-- Namiř paprskem z ruky a štípni prsty (na PC klik myší) -->
-    <a-box class="clickable" zmen-barvu position="0 1.5 -2.5" color="#e74c3c"></a-box>
+    <!-- Dekorace do dálky: stromky a obláčky -->
+    <a-cone position="-3 1 -4" radius-bottom="0.6" radius-top="0" height="2" color="#5fae6b"></a-cone>
+    <a-cone position="3 1 -3" radius-bottom="0.5" radius-top="0" height="2" color="#4f9d5d"></a-cone>
+    <a-cone position="2 1 -5" radius-bottom="0.7" radius-top="0" height="2" color="#6bbf78"></a-cone>
+    <a-sphere position="0 3 -5" radius="0.8" color="#ffffff"></a-sphere>
+    <a-sphere position="-2 3.3 -4.5" radius="0.6" color="#ffffff"></a-sphere>
 
     <!-- Stůl s objekty na dosah ruky -->
     <a-box position="0 0.4 -0.55" width="1" height="0.8" depth="0.4" color="#8d6e63"></a-box>
-    <!-- Chyť rukou -->
-    <a-sphere grabbable zmen-barvu="udalost: uchopeno" position="-0.2 0.9 -0.5" radius="0.07" color="#3498db"></a-sphere>
-    <!-- Tlačítko: zmáčkni ukazováčkem (na PC klik myší) -->
-    <a-cylinder position="0.2 0.81 -0.5" radius="0.075" height="0.02" color="#444"></a-cylinder>
-    <a-cylinder tlacitko zmen-barvu="udalost: dotyk" position="0.2 0.835 -0.5" radius="0.06" height="0.03" color="#f1c40f"></a-cylinder>
 
-    <a-text value="Ahoj VR!" position="0 2.4 -2.5" align="center" width="4" color="#222"></a-text>
+    <!-- Misky vzadu na stole (jiné pořadí než kuličky) -->
+    <a-cylinder id="miska-zelena" position="-0.25 0.82 -0.66" radius="0.09" height="0.04" color="#2ecc71"></a-cylinder>
+    <a-cylinder id="miska-cervena" position="0 0.82 -0.66" radius="0.09" height="0.04" color="#e74c3c"></a-cylinder>
+    <a-cylinder id="miska-modra" position="0.25 0.82 -0.66" radius="0.09" height="0.04" color="#3498db"></a-cylinder>
+
+    <!-- Kuličky: chyť rukou a přenes do misky stejné barvy -->
+    <a-sphere grabbable kulicka="miska: #miska-cervena" position="-0.25 0.87 -0.45" radius="0.045" color="#e74c3c"></a-sphere>
+    <a-sphere grabbable kulicka="miska: #miska-modra" position="0 0.87 -0.45" radius="0.045" color="#3498db"></a-sphere>
+    <a-sphere grabbable kulicka="miska: #miska-zelena" position="0.25 0.87 -0.45" radius="0.045" color="#2ecc71"></a-sphere>
+
+    <!-- Tlačítko "Znovu": zmáčkni ukazováčkem (na PC klik myší) -->
+    <a-cylinder position="0.38 0.81 -0.45" radius="0.075" height="0.02" color="#444"></a-cylinder>
+    <a-cylinder tlacitko znovu-tlacitko position="0.38 0.835 -0.45" radius="0.06" height="0.03" color="#f1c40f"></a-cylinder>
+
+    <!-- Počítadlo správných kuliček -->
+    <a-text pocitadlo value="Spravne: 0 / 3" position="0 1.5 -1.5" align="center" width="3" color="#222"></a-text>
 
   </a-scene>
 </body>
