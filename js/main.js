@@ -83,13 +83,14 @@ AFRAME.registerComponent('klavesnice', {
     klavesa.setAttribute('color', '#ecf0f1');
     klavesa.setAttribute('position', x + ' 0.815 ' + z);
     klavesa.setAttribute('tlacitko', '');
-    // Písmeno leží na horní straně klávesy, mírně nakloněné k hráči.
+    // Písmeno leží naplocho na horní straně klávesy (nakloněné by se zanořilo do válce).
     var text = document.createElement('a-text');
     text.setAttribute('value', pismeno);
     text.setAttribute('align', 'center');
     text.setAttribute('width', 2);
     text.setAttribute('color', '#222');
-    text.setAttribute('rotation', '-70 0 0');
+    text.setAttribute('rotation', '-90 0 0');
+    text.setAttribute('scale', '0.7 0.7 0.7');
     text.setAttribute('position', '0 0.017 0');
     klavesa.appendChild(text);
     klavesa.addEventListener('dotyk', function () { scena.emit('pismeno', { pismeno: pismeno }); });
